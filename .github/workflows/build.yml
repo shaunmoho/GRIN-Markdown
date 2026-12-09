@@ -14,8 +14,9 @@ permissions:
   contents: read
 
 # Pinned toolchain, so a runner image update cannot silently change what builds the DLL.
-# windows-2025 ships Visual Studio 2022 17.14, whose default toolset is MSVC 14.44; when the
-# image drops it the build fails with the installed versions listed. Node is pinned in web/.nvmrc.
+# windows-2025 now ships Visual Studio 2026 (default toolset v145) with MSVC 14.44 (v143) beside it;
+# build.ps1 selects the matching toolset. When the image drops 14.44 the build fails with the
+# installed versions listed. Node is pinned in web/.nvmrc.
 env:
   GRIN_MSVC_VERSION: '14.44'
 

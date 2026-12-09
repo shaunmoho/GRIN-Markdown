@@ -137,7 +137,11 @@ $generator = Get-Generator $vs
 $toolsetArgs = @()
 if ($MsvcVersion) {
     $msvc = Resolve-MsvcVersion $vs $MsvcVersion
-    $toolsetArgs = @('-T', "version=$msvc")
+    # Name the platform toolset that owns this MSVC version: on its own, version= is combined with
+    # the Visual Studio default (v145 in VS 2026), which CMake rejects for an older MSVC like 14.44.
+    $v = [version]$msvc
+    $platformToolset = if ($v.Minor -ge 50) { 'v145' } elseif ($v.Minor -ge 30) { 'v143' } elseif ($v.Minor -ge 20) { 'v142' } elseif ($v.Minor -ge 10) { 'v141' } else { 'v140' }
+    $toolsetArgs = @('-T', "$platformToolset,version=$msvc")
     Write-Host "==> Using MSVC $msvc" -ForegroundColor Cyan
 }
 
