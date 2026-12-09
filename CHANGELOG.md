@@ -31,8 +31,8 @@ copies that section into the GitHub release notes.
 - The build is pinned to MSVC 14.52 (Visual Studio 2026) and Node.js 22.23.5. `build.ps1 -MsvcVersion` (or `GRIN_MSVC_VERSION`)
   chooses the toolset, and each CI build records the exact toolchain in its summary and the release notes.
 - Release notes include this changelog's section for the version.
-- Issue forms for bug reports and feature requests, a pull request template, `CONTRIBUTING.md`, `SECURITY.md`
-  (private vulnerability reporting) and README status badges.
+- Issue forms for bug reports and feature requests, `SECURITY.md` (private vulnerability reporting) and README
+  status badges.
 - Release zips get signed build provenance attestations; check one with `gh attestation verify <zip> --repo shaunmoho/GRIN-Markdown`.
 
 ## [1.0.0] - 2026-10-30

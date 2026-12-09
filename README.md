@@ -256,10 +256,9 @@ To check that a downloaded zip was built by this repository's workflow, from the
 gh attestation verify GRIN-Markdown-1.0.1-x64.zip --repo shaunmoho/GRIN-Markdown
 ```
 
-## Contributing
+## Reporting a vulnerability
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to build, test and send changes, and [SECURITY.md](SECURITY.md) to report a
-vulnerability privately.
+See [SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
 ## License
 
