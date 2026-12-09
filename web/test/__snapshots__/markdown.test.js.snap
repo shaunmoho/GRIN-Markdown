@@ -1,0 +1,56 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GitHub Flavored Markdown > renders the showcase fixture unchanged 1`] = `
+"<table class="front-matter" data-line="0"><tbody><tr><td>title</td><td>Showcase</td></tr><tr><td>tags</td><td>markdown<br>mermaid</td></tr></tbody></table>
+<h1 id="showcase" data-line="6">Showcase</h1>
+<p data-line="8"><strong>Bold</strong>, <em>italic</em>, <s>strikethrough</s>, <code>inline code</code>, an autolink: <a href="https://github.com">https://github.com</a> and emoji 🚀</p>
+<h2 id="tables" data-line="10">Tables</h2>
+<table data-line="12">
+<thead data-line="12">
+<tr data-line="12">
+<th style="text-align:left">Left</th>
+<th style="text-align:center">Center</th>
+<th style="text-align:right">Right</th>
+</tr>
+</thead>
+<tbody data-line="14">
+<tr data-line="14">
+<td style="text-align:left">a</td>
+<td style="text-align:center">b</td>
+<td style="text-align:right">c</td>
+</tr>
+</tbody>
+</table>
+<h2 id="task-list" data-line="16">Task list</h2>
+<ul class="contains-task-list" data-line="18">
+<li class="task-list-item" data-line="18"><label><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Done</label></li>
+<li class="task-list-item" data-line="19"><label><input class="task-list-item-checkbox" disabled="" type="checkbox"> Not done</label></li>
+</ul>
+<h2 id="alerts" data-line="21">Alerts</h2>
+<div class="markdown-alert markdown-alert-note" data-line="23">
+<p class="markdown-alert-title"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p data-line="23">Useful information.</p>
+</div>
+<div class="markdown-alert markdown-alert-warning" data-line="26">
+<p class="markdown-alert-title"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
+<p data-line="26">Careful.</p>
+</div>
+<h2 id="code" data-line="29">Code</h2>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> answer = <span class="hljs-number">42</span>;
+</code></pre>
+<div class="mermaid-block" data-line="35"><pre class="mermaid-src">graph TD
+  A --&gt; B
+</pre></div>
+<h2 id="footnotes" data-line="40">Footnotes</h2>
+<p data-line="42">Here is a footnote reference.<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>
+<h2 id="duplicate-heading" data-line="46">Duplicate heading</h2>
+<h2 id="duplicate-heading-1" data-line="48">Duplicate heading</h2>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p data-line="44">The footnote. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+"
+`;
