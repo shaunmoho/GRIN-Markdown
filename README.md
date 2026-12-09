@@ -242,6 +242,13 @@ Dependabot opens weekly update pull requests. To publish a release:
    release with the three zips. The release notes include the changelog section, each zip's SHA-256, the
    toolchain it was built with, and the ready-made entries for the plugin list.
 
+Each release zip also gets a signed [build provenance attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations).
+To check that a downloaded zip was built by this repository's workflow, from the tagged commit:
+
+```bash
+gh attestation verify GRIN-Markdown-1.0.1-x64.zip --repo shaunmoho/GRIN-Markdown
+```
+
 ## License
 
 GRIN-Markdown is free software: you can redistribute it and/or modify it under the terms of the

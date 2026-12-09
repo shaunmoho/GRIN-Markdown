@@ -100,7 +100,9 @@ jobs:
     needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write       # create the release
+      id-token: write       # sign the provenance attestation
+      attestations: write   # store it
     steps:
       - uses: actions/checkout@v7   # for CHANGELOG.md
 
@@ -108,6 +110,13 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+
+      # Signed SLSA build provenance for each zip, so anyone can check it came from this workflow and commit:
+      #   gh attestation verify GRIN-Markdown-<version>-<platform>.zip --repo <owner>/GRIN-Markdown
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*.zip
 
       - name: Write release notes with hashes and plugin-list entries
         run: |
@@ -120,6 +129,9 @@ jobs:
             echo "| File | SHA-256 |"
             echo "| --- | --- |"
             for f in dist/*.zip; do echo "| $(basename "$f") | \`$(sha256sum "$f" | cut -d' ' -f1)\` |"; done
+            echo
+            echo "Each zip has a signed build provenance attestation. To check that a zip was built by this repo's CI:"
+            echo "\`gh attestation verify <zip> --repo $repo\`"
             echo
             # This version's CHANGELOG.md section: from its "## [x.y.z]" heading to the next "## ",
             # without the link references at the end of the file.
