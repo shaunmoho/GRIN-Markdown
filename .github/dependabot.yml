@@ -1,0 +1,30 @@
+# Weekly update PRs for the renderer's npm packages and the workflows' actions.
+# Security fixes arrive as soon as an advisory is published, regardless of the schedule.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Test and bundling tools change together and never ship in the plugin.
+      dev-tools:
+        dependency-type: development
+      # Everything bundled into preview.js / web/: one PR for minor and patch updates.
+      renderer:
+        dependency-type: production
+        update-types: [minor, patch]
+    commit-message:
+      prefix: deps
+      prefix-development: deps-dev
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci

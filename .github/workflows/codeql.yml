@@ -1,0 +1,68 @@
+# CodeQL code scanning for the native plugin (C++), the renderer (JavaScript) and the workflows themselves.
+# Findings appear under Security > Code scanning.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 6 * * 1'   # weekly, so new queries also run against unchanged code
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GRIN_MSVC_VERSION: '14.44'   # keep in step with build.yml
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: c-cpp
+            os: windows-2025
+            build-mode: manual
+          - language: javascript-typescript
+            os: ubuntu-latest
+            build-mode: none
+          - language: actions
+            os: ubuntu-latest
+            build-mode: none
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        if: matrix.build-mode == 'manual'
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-and-quality
+          config: |
+            paths-ignore:
+              - third_party
+              - web/dist
+              - web/node_modules
+
+      # CodeQL watches this build to see the C++ compile (build.ps1 also builds web/dist, which CMake needs).
+      - name: Build (x64)
+        if: matrix.build-mode == 'manual'
+        shell: pwsh
+        run: ./build.ps1 -Platform x64
+
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}

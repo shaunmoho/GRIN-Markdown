@@ -1,0 +1,10 @@
+# Normalise text files to LF in the repo; scripts that bash or PowerShell run keep a fixed ending.
+* text=auto
+*.sh   text eol=lf
+*.ps1  text eol=crlf
+*.rc   text eol=crlf
+# Test fixtures and snapshots compare byte for byte, so keep them LF on every checkout.
+web/test/** text eol=lf
+*.ico  binary
+*.bmp  binary
+*.png  binary
