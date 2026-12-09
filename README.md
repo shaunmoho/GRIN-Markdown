@@ -197,7 +197,7 @@ You need Visual Studio 2022 or 2026 with the C++ desktop workload, and Node.js 2
 .\build.ps1 -Platform x64 -Package   # also writes dist\GRIN-Markdown-<version>-x64.zip
 .\build.ps1 -Platform Win32 -Install # copies into your Notepad++ (close it first; asks for admin rights)
 .\build.ps1 -RebuildWeb              # force a rebuild of the web bundle
-.\build.ps1 -MsvcVersion 14.44       # use a specific installed MSVC toolset (CI pins 14.44)
+.\build.ps1 -MsvcVersion 14.52       # use a specific installed MSVC toolset (CI pins 14.52)
 ```
 
 Run the renderer tests with `npm test` in `web/`. They cover the Markdown features and check that the HTML

@@ -8,7 +8,7 @@
   .\build.ps1                      # build Win32 and x64
   .\build.ps1 -Platform Win32 -Install
   .\build.ps1 -Package             # also write dist\GRIN-Markdown-<version>-<platform>.zip
-  .\build.ps1 -MsvcVersion 14.44   # build with a specific installed MSVC toolset (CI pins one)
+  .\build.ps1 -MsvcVersion 14.52   # build with a specific installed MSVC toolset (CI pins one)
 #>
 [CmdletBinding()]
 param(
@@ -19,7 +19,7 @@ param(
     [switch]$Package,
     [switch]$Install,
     [switch]$RebuildWeb,
-    # MSVC toolset version prefix, e.g. 14.44. Empty: the Visual Studio default. Also read from GRIN_MSVC_VERSION.
+    # MSVC toolset version prefix, e.g. 14.52. Empty: the Visual Studio default. Also read from GRIN_MSVC_VERSION.
     [string]$MsvcVersion = $env:GRIN_MSVC_VERSION
 )
 

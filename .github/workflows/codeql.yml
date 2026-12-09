@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  GRIN_MSVC_VERSION: '14.44'   # keep in step with build.yml
+  GRIN_MSVC_VERSION: '14.52'   # keep in step with build.yml
 
 jobs:
   analyze:
