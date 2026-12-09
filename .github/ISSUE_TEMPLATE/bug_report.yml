@@ -1,0 +1,64 @@
+name: Bug report
+description: Something renders wrong, crashes, or doesn't work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. To report a security problem, use the link on the previous page instead of an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sample Markdown
+      description: The smallest `.md` content that shows the problem. Paste it here, or attach the file.
+      render: markdown
+  - type: input
+    id: grin-version
+    attributes:
+      label: GRIN-Markdown version
+      description: "Plugins > GRIN-Markdown > About, or the zip's file name."
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: npp-version
+    attributes:
+      label: Notepad++ version
+      description: "? > About Notepad++"
+      placeholder: "8.9.7"
+    validations:
+      required: true
+  - type: dropdown
+    id: arch
+    attributes:
+      label: Notepad++ architecture
+      options:
+        - 64-bit (x64)
+        - 32-bit (Win32)
+        - ARM64
+    validations:
+      required: true
+  - type: input
+    id: webview2
+    attributes:
+      label: WebView2 Runtime version
+      description: "Settings > Apps > Installed apps > Microsoft Edge WebView2 Runtime."
+      placeholder: "143.0.3650.75"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings
+      description: Any keys you changed in `GRIN-Markdown.ini` (Plugins > GRIN-Markdown > Edit Settings...), and any custom stylesheets.
+      render: ini

@@ -1,5 +1,12 @@
 # GRIN-Markdown
 
+[![Build](https://github.com/shaunmoho/GRIN-Markdown/actions/workflows/build.yml/badge.svg)](https://github.com/shaunmoho/GRIN-Markdown/actions/workflows/build.yml)
+[![CodeQL](https://github.com/shaunmoho/GRIN-Markdown/actions/workflows/codeql.yml/badge.svg)](https://github.com/shaunmoho/GRIN-Markdown/actions/workflows/codeql.yml)
+[![Latest release](https://img.shields.io/github/v/release/shaunmoho/GRIN-Markdown)](https://github.com/shaunmoho/GRIN-Markdown/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/shaunmoho/GRIN-Markdown/total)](https://github.com/shaunmoho/GRIN-Markdown/releases)
+[![License: GPL-3.0-or-later](https://img.shields.io/github/license/shaunmoho/GRIN-Markdown)](LICENSE)
+[![Notepad++ 8.4.1+](https://img.shields.io/badge/Notepad%2B%2B-8.4.1%2B-90e59a)](#requirements)
+
 **GRIN Renders In Notepad++**: a GitHub Flavored Markdown viewer with Mermaid diagrams.
 
 A dockable live preview panel for Notepad++ that renders Markdown the way GitHub does, including
@@ -248,6 +255,11 @@ To check that a downloaded zip was built by this repository's workflow, from the
 ```bash
 gh attestation verify GRIN-Markdown-1.0.1-x64.zip --repo shaunmoho/GRIN-Markdown
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to build, test and send changes, and [SECURITY.md](SECURITY.md) to report a
+vulnerability privately.
 
 ## License
 
